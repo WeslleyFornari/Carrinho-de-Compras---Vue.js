@@ -27,15 +27,41 @@ export default createStore({
       cart: []
   },
   mutations: {
-    storeUser(state, data){
-        console.log('storeuser', data)
-        state.user = data
-    }
+    
+    storeUser(state, data) {
+      state.user = data
+    },
+    
+    addProduct(state, data){
+      
+        state.cart.push(data)
+    },
+    
+    removeProduct(state, id) {
+      const idx = state.cart.findIndex(o => o.id === id)
+      state.cart.splice(idx, 1);
+    },
+  },
+    getters: {
+      total(state){
+
+        return state.cart.reduce((total, item) => total += item.price, 0)
+      }
+
   },
   actions: {
+  //  AJAX envia para o Backend
+    storeUser({ commit }, data) {
+
+      return new Promise((resolve) => {
+        setTimeout(() => {
+          commit('storeUser', data);
+          resolve()
+        }, 3000)
+      })
+    },
   },
-   getters: {
-  },
+ 
   modules: {
   }
 })

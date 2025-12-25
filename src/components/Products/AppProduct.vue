@@ -1,18 +1,19 @@
 <template>
     <div class="card">
-
-        <pre>
+        <!-- <pre>
             {{product}}
-        </pre>
-        <!-- {{ product.name }} - {{ product.price }} <br>
+        </pre> -->
+        {{ product.name }} - {{ product.price }} <br>
         <button @click="addProduct()">
             Adicionar
         </button>
 
         <button @click="removeProduct()">
             Remove
-        </button> -->
+        </button>
     </div>
+
+  
 </template>
 
 <script>
